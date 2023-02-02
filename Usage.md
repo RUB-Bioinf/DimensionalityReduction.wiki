@@ -1,4 +1,4 @@
-To try out the mentioned dimensionality reduction methods in a working environment, a docker is available on docker hub.
+To try out the mentioned dimensionality reduction methods, a pre-configured docker is available on docker hub.
 
 
 ## Docker 
@@ -15,7 +15,12 @@ To try out the mentioned dimensionality reduction methods in a working environme
 Run `python setup.py` to check if all scripts are working and are executed without an error.
 
 ### Principle component analysis
-Text
+`PCA_tf2.py` offers functions to perform pca and to load a pca model and evaluate test data:
+1. perform pca
+   > perform_pca(arrx2_float_data,
+	       int_comp: int = 16,
+				str_saving_path: str =".",
+				bool_standardize: bool = True):
 
 
 ### Uniform manifold approximation and projection
