@@ -1,7 +1,7 @@
 To try out the mentioned dimensionality reduction methods in a working environment, a docker is available on docker hub.
 
 
-## Docker Version
+## Docker 
 
 1. Install Docker for your operating system from [here](https://docs.docker.com/get-docker/).
 2. Start Docker.
@@ -9,9 +9,10 @@ To try out the mentioned dimensionality reduction methods in a working environme
 4. Run docker via `nvidia-docker run -it bioinfbo/dimensionality_reduction:latest` 
 
 
+
 ## Dimensionality Reduction Scripts
 
 Run `python setup.py` to check if all scripts are working and are executed without an error.
 
-# Principle component analysis
+### # Principle component analysis
 Text
