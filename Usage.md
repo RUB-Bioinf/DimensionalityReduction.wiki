@@ -14,5 +14,17 @@ To try out the mentioned dimensionality reduction methods in a working environme
 
 Run `python setup.py` to check if all scripts are working and are executed without an error.
 
-### # Principle component analysis
+### Principle component analysis
+Text
+
+
+### Uniform manifold approximation and projection
+Text
+
+
+### Fully connected contractive autoencoder
+Text
+
+
+### Stacked contractive autoencoder
 Text
