@@ -1,3 +1,6 @@
+To try out the mentioned dimensionality reduction methods in a working environment, a docker is available on docker hub.
+
+
 ## Docker Version
 
 1. Install Docker for your operating system from [here](https://docs.docker.com/get-docker/).
