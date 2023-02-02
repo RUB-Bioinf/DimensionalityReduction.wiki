@@ -17,7 +17,6 @@ Run `python setup.py` to check if all scripts are working and are executed witho
 ### Principle component analysis
 `PCA_tf2.py` offers functions to perform pca and to load a pca model and evaluate test data:
 
-input arguments, the following is required
 1. Perform pca
 To perform a dimensionality reduction with pca the following input arguments are required: 
 ```
