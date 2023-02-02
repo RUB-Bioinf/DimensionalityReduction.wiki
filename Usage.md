@@ -17,10 +17,10 @@ Run `python setup.py` to check if all scripts are working and are executed witho
 ### Principle component analysis
 `PCA_tf2.py` offers functions to perform pca and to load a pca model and evaluate test data:
 1. perform pca
-   > perform_pca(arrx2_float_data,
-	       int_comp: int = 16,
-				str_saving_path: str =".",
-				bool_standardize: bool = True):
+   `encoded data = perform_pca(arrx2_float_data,
+	           int_comp: int = 16,
+	           str_saving_path: str =".",
+	           bool_standardize: bool = True)`
 
 
 ### Uniform manifold approximation and projection
