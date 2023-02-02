@@ -20,7 +20,8 @@ Run `python setup.py` to check if all scripts are working and are executed witho
 input arguments, the following is required
 1. Perform pca
 To perform a dimensionality reduction with pca the following input arguments are required: 
-```encoded data = perform_pca(arrx2_float_data,
+```
+encoded data = perform_pca(arrx2_float_data,
 	          int_comp: int = 16,
 	          str_saving_path: str =".",
 	          bool_standardize: bool = True)
