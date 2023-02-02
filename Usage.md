@@ -7,5 +7,4 @@ To try out the mentioned dimensionality reduction methods in a working environme
 2. Start Docker.
 3. Get the Docker image from DockerHub via `docker pull bioinfbo/dimensionality_reduction:latest`
 
-4. Run docker via 
-   1. nvidia-docker run -it bioinfbo/dimensionality_reduction:latest` if you've pulled the image from DockerHub 
+4. Run docker via `nvidia-docker run -it bioinfbo/dimensionality_reduction:latest` 
