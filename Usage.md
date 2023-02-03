@@ -36,11 +36,11 @@ encoded data = load_pca_model(arrx2_float_data,
 			      bool_standardize: bool = True,
 			      str_path_scaler_model = None):
 ```
-If str_path_pca_model and str_path_scaler_model is `None`, the function will try to load both models from str_saving_path with the default name of _pca.pkl_ and _scaler\_pca.pkl_. 
+If str_path_pca_model and str_path_scaler_model are `None`, the function will try to load both models from str_saving_path with the default name of _pca.pkl_ and _scaler\_pca.pkl_. 
 
 
 ### Uniform manifold approximation and projection
-`UMAP_tf2.py` offers functions to perform UMAP and load a umap model and evaluate test data:
+`UMAP_tf2.py` offers functions to perform UMAP and load a UMAP model and evaluate test data:
 
 To perform a dimensionality reduction with UMAP the following input arguments are required:
 ```
@@ -57,6 +57,19 @@ The function _perform_umap()_ covers the basic UMAP parameters: (https://umap-le
 - _float\_min\_dist_: Distance measure on how tight the points in the lower dimension should be represented. The default value is 0.1 and the parameter value ranges from 0.0 to 0.99.
 - _int\_comp_: Parameter for the dimensionality of the reduced data. The default value is here set to 16.
 - _str\_metric_: Computes the distance between points with the metric parameter. The default metric is here set to correlation. A wide range of metrics are supported.
+
+Output files that will be saved are the encoded input data _umap\_neigh15\_dist0.1\_metriccorrelation\_comp16\_train.npy'_, the UMAP model _umap\_neigh15\_dist0.1\_metriccorrelation_comp16_model.pkl_ and the scaler if your data was standardized _umap\_neigh15\_dist0.1_metriccorrelation\_comp16_scaler.pkl_.
+
+To encode other data with your embedding model, use the following function:
+```
+encoded_data = load_umap_model(arrx2_float_data,
+			       str_saving_path: str = "",
+			       str_data_name: str = "test", 
+			       str_path_umap_model = "umap_neigh15_dist0.1_metriccorrelation_comp2_model.pkl",
+			       bool_standardize: bool = True,
+			       str_path_scaler_model = "umap_neigh15_dist0.1_metriccorrelation_comp2_scaler.pkl")
+```
+
 
 ### Fully connected contractive autoencoder
 Text
