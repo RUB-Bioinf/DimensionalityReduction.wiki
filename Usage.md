@@ -70,9 +70,28 @@ encoded_data = load_umap_model(arrx2_float_data,
 			       str_path_scaler_model = "umap_neigh15_dist0.1_metriccorrelation_comp2_scaler.pkl")
 ```
 
-
 ### Fully connected contractive autoencoder
-Text
+`FCCAE_tf2.py` offers a function _train\_fccae()_ to train a fully connected autoencoder with a mean squared error and an additional contractive term. It returns a trained encoder and autoencoder. 
+
+```
+encoder, autoencoder = train_fccae(arrx2_float_data_train = None, 
+		       arrx2_float_data_val = None, 
+		       arrx2_float_data_test = None,
+		       bool_model_avail = False,
+		       str_path_to_weights = "",
+		       int_epochs: int = 5,
+		       int_epoch_start: int = 0,
+		       early_stopping_epochs: int = 200,
+		       batch_size: int = 50,
+		       learning_rate: float = 0.003,
+		       bool_l2_normalize_data: bool = False,
+		       int_norm_axis: int = 1,
+		       list_hidden_layers: dict = [ {'n_nodes': 256 }, { 'n_nodes': 128 }, { 'n_nodes': 64 },\
+											 { 'n_nodes': 32 }, { 'n_nodes': 16 } ],
+		       str_saving_path: str ="",
+		       bool_show_summary: bool = False)
+```
+Your training and validation data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`). Providing testing data is optional and can also be evaluated after training the model. If training of the model stops it can be resumed with setting _bool\_model\_avail_ = ´True´, providing the path to a model file _str\_path\_to_weights_ = \"..h5\" and setting _int\_epoch\_start_ to the epoch that was loaded.
 
 
 ### Stacked contractive autoencoder
