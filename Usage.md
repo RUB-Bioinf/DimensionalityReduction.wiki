@@ -24,7 +24,7 @@ encoded data = perform_pca(arrx2_float_data,
 	                   str_saving_path: str ="",
 	                   bool_standardize: bool = True)
 ```
-Your input data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`), the number of components *int_comp* should be an integer, a saving path is required as a string and your data can be standardized, such that every spectrum has a mean of 0 and a standard deviation of 1. The pca model and the reduced data will be saved. The function returns your input data with shape (_200_, _int_comp_). Output files that will be saved are the encoded input data _PCA_encoded_[int_comp]_comp.npy_, the pca model _pca.pkl_ and the scaler if your data was standardized _scaler_pca.pkl_.
+Your input data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`), the number of components *int_comp* should be an integer, a saving path is required as a string and your data can be standardized, such that every spectrum has a mean of 0 and a standard deviation of 1. The pca model and the reduced data will be saved. The function returns your input data with shape (_200_, _int_comp_). Output files that will be saved are the encoded input data _PCA_encoded\_[int_comp]\_comp.npy_, the pca model _pca.pkl_ and the scaler if your data was standardized _scaler\_pca.pkl_.
 
 
 
