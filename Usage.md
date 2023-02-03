@@ -12,20 +12,21 @@ To try out the mentioned dimensionality reduction methods, a pre-configured dock
 
 ## Dimensionality Reduction Scripts
 
-Run `python setup.py` to check if all scripts are working and are executed without an error.
+Run `python setup.py` to check if all scripts are working and are executed without an error. In a python shell, all functions will be available with ```from setup import * ```
 
 ### Principle component analysis
-`PCA_tf2.py` offers functions to perform pca and to load a pca model and evaluate test data:
+`PCA_tf2.py` offers functions to perform pca and load a pca model and evaluate test data:
 
 To perform a dimensionality reduction with pca the following input arguments are required: 
 ```
 encoded data = perform_pca(arrx2_float_data,
 	                   int_comp: int = 16,
-	                   str_saving_path: str =".",
+	                   str_saving_path: str ="",
 	                   bool_standardize: bool = True)
-
 ```
-Your input data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`), the number of components *int_comp* should be an integer, a saving path is required as a string and your data can be standardized, such that every spectrum has a mean of 0 and a standard deviation of 1. The pca model and the reduced data will be saved. The function returns your input data with shape (_200_, _int_comp_).
+Your input data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`), the number of components *int_comp* should be an integer, a saving path is required as a string and your data can be standardized, such that every spectrum has a mean of 0 and a standard deviation of 1. The pca model and the reduced data will be saved. The function returns your input data with shape (_200_, _int_comp_). Output files that will be saved are the encoded input data _PCA_encoded_[int_comp]_comp.npy_, the pca model _pca.pkl_ and the scaler if your data was standardized _scaler_pca.pkl_.
+
+
 
 ### Uniform manifold approximation and projection
 Text
