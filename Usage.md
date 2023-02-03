@@ -24,7 +24,7 @@ encoded data = perform_pca(arrx2_float_data,
 	                   str_saving_path: str ="",
 	                   bool_standardize: bool = True)
 ```
-Your input data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`), the number of components *int_comp* should be an integer, a saving path is required as a string and your data can be standardized, such that every spectrum has a mean of 0 and a standard deviation of 1. The PCA model and the reduced data will be saved. The function returns your input data with shape (_200_, _int_comp_). Output files that will be saved are the encoded input data _PCA_encoded\_[int_comp]\_comp.npy_, the PCA model _pca.pkl_ and the scaler if your data was standardized _scaler\_pca.pkl_.
+Your input data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`), the number of components *int_comp* should be an integer, a saving path is required as a string and your data can be standardized, such that every spectrum has a mean of 0 and a standard deviation of 1. The PCA model and the reduced data will be saved. The function returns your input data with shape (_200_, _int_comp_). Output files that will be saved are the encoded input data _PCA_encoded\_[int_comp]\_comp.npy_, the PCA model _pca.pkl_ and the scaler if your data was standardized _scaler\_pca.pkl_. Additionally, a PCA plot with the explained variance will be saved.
 
 To transform other data with your calculated PCA model, use the following function:
 ```
@@ -87,12 +87,31 @@ encoder, autoencoder = train_fccae(arrx2_float_data_train = None,
 		       bool_l2_normalize_data: bool = False,
 		       int_norm_axis: int = 1,
 		       list_hidden_layers: dict = [ {'n_nodes': 256 }, { 'n_nodes': 128 }, { 'n_nodes': 64 },\
-											 { 'n_nodes': 32 }, { 'n_nodes': 16 } ],
+						    { 'n_nodes': 32 }, { 'n_nodes': 16 } ],
 		       str_saving_path: str ="",
 		       bool_show_summary: bool = False)
 ```
-Your training and validation data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`). Providing testing data is optional and can also be evaluated after training the model. If training of the model stops it can be resumed with setting _bool\_model\_avail_ = ´True´, providing the path to a model file _str\_path\_to_weights_ = \"..h5\" and setting _int\_epoch\_start_ to the epoch that was loaded.
+Your training and validation data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`). Providing testing data is optional and can also be evaluated after training the model. If the training of the model stops it can be resumed with setting _bool\_model\_avail_ = ´True´, providing the path to a model file _str\_path\_to_weights_ = \"..h5\" and setting _int\_epoch\_start_ to the epoch that was loaded.
+The output files that will be saved are both the autoencoder and the encoder model, the history plot of training, and the encoded and decoded test data if _arrx2\_float\_data\_test_ was given. Tensorboard files will be saved in the newly created log folder as well as the weights in the corresponding weight folder.
 
 
 ### Stacked contractive autoencoder
-Text
+`SCAE_tf2.py` offers a function _train\_scae()_ that trains a series of stacked contractive autoencoders with one hidden layer each and with a mean squared error and an additional contractive term. Afterwards, the encoder and decoder are connected to form a deep autoencoder. It returns a trained encoder and autoencoder.
+
+```
+encoder, autoencoder = train_scae(arrx2_float_data_train = None, 
+		                  arrx2_float_data_val = None, 
+		                  arrx2_float_data_test = None,
+		                  int_epochs: int = 5,
+		                  early_stopping_epochs: int = 200,
+		                  batch_size: int = 50,
+			          learning_rate: float = 0.003,
+			          bool_l2_normalize_data: bool = False,
+			          int_norm_axis: int = 1,
+			          list_hidden_layers: dict = [ {'n_nodes': 256 }, { 'n_nodes': 128 }, { 'n_nodes': 64 },\
+							       { 'n_nodes': 32 }, { 'n_nodes': 16 } ],
+			         str_saving_path: str ="",
+			         bool_show_summary: bool = False)
+```
+Your training and validation data should be a two-dimensional numpy array (e.g. (_200_, _spectra_), `np.ndarray, np.float32`). Providing testing data is optional and can also be evaluated after training the model.
+The output files that will be saved are both the autoencoder and the encoder model, the history plot of all trainings, and the encoded and decoded test data if _arrx2\_float\_data\_test_ was given. Tensorboard files will be saved in the newly created log folder as well as the weights in the corresponding weight folder.
